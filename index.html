@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sálvia Estética | Cuidado com calma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Topo: logo + menu -->
+  <header class="topo">
+    <a class="logo" href="#inicio">Sálvia</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#cuidado">Nosso cuidado</a>
+      <a href="#agendar">Agendar</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: chamada principal + círculo de respiração -->
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <h1>Um tempo só seu, sem pressa.</h1>
+        <p>Tratamentos faciais e corporais em um espaço pensado para desacelerar. Atendimento com hora marcada, uma cliente por vez.</p>
+        <a class="botao" href="#agendar">Agendar horário</a>
+      </div>
+      <div class="respiro">
+        <div class="circulo"><span id="respiro-texto">Inspire</span></div>
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="secao" id="servicos">
+      <h2>Serviços</h2>
+      <ul class="lista">
+        <li>
+          <div>
+            <h3>Limpeza de pele</h3>
+            <p>Higienização profunda e hidratação, adaptadas ao seu tipo de pele.</p>
+          </div>
+          <div class="detalhes">
+          <span class="preco">R$100</span>
+          <span class="tempo">60 min</span>
+        </div>
+        </li>
+        <li>
+          <div>
+            <h3>Massagem relaxante</h3>
+            <p>Movimentos lentos para soltar a tensão do pescoço, ombros e costas.</p>
+          </div>
+          <div class="detalhes">
+          <span class="preco">R$120</span>
+          <span class="tempo">50 min</span>
+        </div>
+        </li>
+        <li>
+          <div>
+            <h3>Drenagem linfática</h3>
+            <p>Técnica suave que ajuda a reduzir o inchaço e a sensação de peso.</p>
+          </div>
+          <div class="detalhes">
+          <span class="preco">R$150</span>
+          <span class="tempo">60 min</span>
+        </div>
+        </li>
+        <li>
+          <div>
+            <h3>Design de sobrancelhas</h3>
+            <p>Formato pensado para o seu rosto, com acabamento natural.</p>
+          </div>
+          <div class="detalhes">
+          <span class="preco">R$80</span>
+          <span class="tempo">30 min</span>
+        </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Nosso cuidado -->
+    <section class="secao cuidado" id="cuidado">
+      <h2>Nosso cuidado</h2>
+      <p>Cada atendimento começa com uma conversa: queremos entender o que a sua pele e o seu corpo precisam hoje. Usamos produtos suaves, luz baixa e música calma, e reservamos tempo entre uma cliente e outra para que o espaço esteja sempre tranquilo.</p>
+    </section>
+
+    <!-- Agendamento -->
+    <section class="secao" id="agendar">
+      <h2>Agende seu horário</h2>
+      <form class="form" id="form-agenda" novalidate>
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" autocomplete="name">
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" autocomplete="email">
+
+        <label for="servico">Serviço</label>
+        <select id="servico" name="servico">
+          <option>Limpeza de pele</option>
+          <option>Massagem relaxante</option>
+          <option>Drenagem linfática</option>
+          <option>Design de sobrancelhas</option>
+        </select>
+
+        <button class="botao" type="submit">Enviar pedido</button>
+        <p class="aviso" id="aviso" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Sálvia Estética</p>
+    <p>Rua das Flores, 120, São Paulo</p>
+    <p>Terça a sábado, das 9h às 19h</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

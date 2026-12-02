@@ -1,0 +1,209 @@
+/* ---------- Variáveis: paleta e fontes num só lugar ---------- */
+:root {
+  --fundo: #f2f3ef;
+  --superficie: #e6e9e3;
+  --texto: #26302b;
+  --suave: #5c6a62;
+  --salvia: #4f6556;
+  --pedra: #cbc4b8;
+  --fonte-titulo: "Figtree", system-ui, sans-serif;
+  --fonte-texto: "Figtree", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 300; line-height: 1.15; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 1.5rem; }
+h3 { font-size: 1.35rem; font-weight: 400; }
+p { color: var(--suave); }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--salvia);
+  outline-offset: 3px;
+}
+
+/* ---------- Topo e menu (mobile primeiro) ---------- */
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--pedra);   /* linha nova */
+}
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+}
+.logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  color: var(--texto);
+  text-decoration: none;
+}
+.menu-btn {
+  background: none;
+  border: 1px solid var(--pedra);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font: inherit;
+  color: var(--texto);
+  cursor: pointer;
+}
+.menu {
+  display: none;            /* escondido no celular */
+  flex-direction: column;
+  width: 100%;
+  padding-top: 1rem;
+}
+.menu.aberto { display: flex; }   /* o JavaScript liga/desliga esta classe */
+.menu a {
+  color: var(--texto);
+  text-decoration: none;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--pedra);
+}
+
+.menu a {
+  transition: color 0.2s, opacity 0.2s;   /* faz a mudança ser suave */
+}
+
+.menu a:hover {
+  color: var(--salvia);   /* muda a cor para o verde-sálvia */
+  opacity: 0.7;           /* deixa semitransparente */
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  padding: 3rem 1.5rem 4rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.hero-texto p { margin: 1.2rem 0 2rem; max-width: 46ch; }
+
+.botao {
+  display: inline-block;
+  background: var(--salvia);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.8rem;
+  font: 500 1rem var(--fonte-texto);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.botao:hover { background: #3f5246; }
+
+/* Círculo que "respira": o elemento mais marcante da página */
+.respiro { display: flex; justify-content: center; }
+.circulo {
+  width: min(70vw, 300px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #dfe5dc, #a9b8ac);
+  display: grid;
+  place-items: center;
+  animation: respirar 10s ease-in-out infinite;
+}
+.circulo span {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  color: var(--texto);
+}
+@keyframes respirar {
+  0%, 100% { transform: scale(0.72); }
+  50% { transform: scale(1); }
+}
+
+/* ---------- Seções ---------- */
+.secao {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+.lista { list-style: none; padding: 0; }
+.lista li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--pedra);
+}
+.lista li:last-child { border-bottom: 1px solid var(--pedra); }
+.lista p { max-width: 50ch; margin-top: 0.3rem; }
+.tempo { color: var(--suave); white-space: nowrap; }
+
+.detalhes {
+  display: flex;
+  flex-direction: column;   /* empilha um item embaixo do outro */
+  align-items: flex-end;    /* alinha tudo à direita */
+}
+
+.preco {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  color: var(--texto);
+}
+
+.cuidado { background: var(--superficie); max-width: none; }
+.cuidado h2, .cuidado p { max-width: 640px; margin-left: auto; margin-right: auto; }
+.cuidado h2 { margin-bottom: 1rem; }
+.cuidado p { font-size: 1.1rem; }
+
+/* ---------- Formulário ---------- */
+.form { display: grid; gap: 0.5rem; max-width: 460px; }
+.form label { font-weight: 500; margin-top: 0.6rem; }
+.form input, .form select {
+  font: inherit;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--pedra);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+}
+.form .botao { margin-top: 1.2rem; justify-self: start; }
+.aviso { margin-top: 0.8rem; min-height: 1.6em; }
+.aviso.erro { color: #9b3d33; }
+.aviso.ok { color: var(--salvia); }
+
+.rodape {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  border-top: 1px solid var(--pedra);
+}
+
+/* ---------- Telas maiores ---------- */
+@media (min-width: 760px) {
+  .topo { padding: 1.4rem 3rem; }
+  .menu-btn { display: none; }
+  .menu {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    padding: 0;
+    gap: 2rem;
+  }
+  .menu a { border: 0; padding: 0; }
+  .hero { grid-template-columns: 1.2fr 1fr; align-items: center; padding-top: 5rem; }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .circulo { animation: none; }
+  html { scroll-behavior: auto; }
+}
