@@ -55,3 +55,46 @@ formulario.addEventListener("submit", (evento) => {
   mostrarAviso(`Obrigada, ${nome}! Recebemos seu pedido e vamos responder no e-mail informado.`, false);
   formulario.reset();
 });
+
+// ---------- 4. Modo escuro ----------
+const botaoTema = document.getElementById("tema-btn");
+const raiz = document.documentElement; // a tag <html>
+
+function aplicarTema(tema) {
+  raiz.setAttribute("data-tema", tema);
+  botaoTema.textContent = tema === "escuro" ? "Modo claro" : "Modo escuro";
+}
+
+// Usa a escolha salva ou, se não houver, a preferência do aparelho
+const temaSalvo = localStorage.getItem("tema");
+const aparelhoEscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
+aplicarTema(temaSalvo || (aparelhoEscuro ? "escuro" : "claro"));
+
+botaoTema.addEventListener("click", () => {
+  const novoTema = raiz.getAttribute("data-tema") === "escuro" ? "claro" : "escuro";
+  aplicarTema(novoTema);
+  localStorage.setItem("tema", novoTema); // lembra a escolha ao recarregar
+});
+
+// ---------- 5. Galeria de fotos ----------
+const fotos = document.querySelectorAll(".foto");
+const janela = document.getElementById("ampliada");
+const fotoGrande = document.getElementById("foto-grande");
+
+// Para cada foto da galeria, ao clicar abre a versão ampliada
+fotos.forEach((botao) => {
+  botao.addEventListener("click", () => {
+    const imagem = botao.querySelector("img");
+    fotoGrande.src = imagem.src;
+    fotoGrande.alt = imagem.alt;
+    janela.showModal();
+  });
+});
+
+// Fecha pelo botão
+document.getElementById("fechar").addEventListener("click", () => janela.close());
+
+// Fecha ao clicar fora da foto
+janela.addEventListener("click", (evento) => {
+  if (evento.target === janela) janela.close();
+});

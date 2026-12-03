@@ -8,6 +8,25 @@
   --pedra: #cbc4b8;
   --fonte-titulo: "Figtree", system-ui, sans-serif;
   --fonte-texto: "Figtree", system-ui, sans-serif;
+  --botao-texto: #ffffff;
+  --campo: #ffffff;
+  --erro: #9b3d33;
+  --circulo-1: #dfe5dc;
+  --circulo-2: #a9b8ac;
+}
+
+:root[data-tema="escuro"] {
+  --fundo: #1b211e;
+  --superficie: #252d29;
+  --texto: #e8ebe6;
+  --suave: #a3b0a8;
+  --salvia: #8fae9a;
+  --pedra: #3a443f;
+  --botao-texto: #1b211e;
+  --campo: #252d29;
+  --erro: #e08b80;
+  --circulo-1: #52645a;
+  --circulo-2: #2f3d35;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -29,6 +48,64 @@ p { color: var(--suave); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
   outline: 2px solid var(--salvia);
   outline-offset: 3px;
+}
+
+body { transition: background 0.3s, color 0.3s; }
+
+.tema-btn {
+  background: none;
+  border: 1px solid var(--pedra);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font: inherit;
+  color: var(--texto);
+  cursor: pointer;
+}
+.tema-btn:hover { opacity: 0.7; }
+
+/* ---------- Galeria ---------- */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+.foto {
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.foto:hover img { transform: scale(1.04); }
+
+/* Foto ampliada */
+.ampliada {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(92vw, 900px);
+}
+.ampliada::backdrop { background: rgba(20, 26, 23, 0.85); }
+.ampliada img {
+  display: block;
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.ampliada .botao { display: block; margin: 0.8rem auto 0; }
+
+@media (min-width: 760px) {
+  .galeria { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* ---------- Topo e menu (mobile primeiro) ---------- */
@@ -98,7 +175,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .botao {
   display: inline-block;
   background: var(--salvia);
-  color: #fff;
+  color:var(--botao-texto);
   border: 0;
   border-radius: 999px;
   padding: 0.8rem 1.8rem;
@@ -107,7 +184,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   cursor: pointer;
   transition: background 0.2s;
 }
-.botao:hover { background: #3f5246; }
+.botao:hover { filter: brightness(0.9); }
 
 /* Círculo que "respira": o elemento mais marcante da página */
 .respiro { display: flex; justify-content: center; }
@@ -115,7 +192,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   width: min(70vw, 300px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #dfe5dc, #a9b8ac);
+  background: radial-gradient(circle at 35% 30%, var(--circulo-1), var(--circulo-2));
   display: grid;
   place-items: center;
   animation: respirar 10s ease-in-out infinite;
@@ -173,12 +250,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   padding: 0.7rem 0.9rem;
   border: 1px solid var(--pedra);
   border-radius: 8px;
-  background: #fff;
+  background: var(--campo);
   color: var(--texto);
 }
 .form .botao { margin-top: 1.2rem; justify-self: start; }
 .aviso { margin-top: 0.8rem; min-height: 1.6em; }
-.aviso.erro { color: #9b3d33; }
+.aviso.erro { color: var(--erro); }
 .aviso.ok { color: var(--salvia); }
 
 .rodape {
