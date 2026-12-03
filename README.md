@@ -1,7 +1,7 @@
 # Sálvia Estética
 
 Landing page de um centro estético fictício, com visual calmo, cores neutras e JavaScript básico. Projeto criado para praticar HTML, CSS e JavaScript.
-
+https://sousathali.github.io/centroestetico/
 ## Sobre o projeto
 
 A ideia foi criar uma página que transmitisse relaxamento: paleta em tons de verde-sálvia, cinza claro e pedra, tipografia sem serifa e bastante espaço em branco. O destaque é um círculo que "respira" na primeira tela, com o texto alternando entre "Inspire" e "Solte o ar".
